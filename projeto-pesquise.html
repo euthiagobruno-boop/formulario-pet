@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Survey Form</title>
+  </head>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulso &amp; Café — Pesquisa de Hábitos</title>
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --surface: #fffdf9;
+      --ink: #231914;
+      --muted: #67564d;
+      --accent: #b84a27;
+      --accent-dark: #8e3519;
+      --border: #dfd3c3;
+      --focus: #2a6f68;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2.5rem 1rem;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(184, 74, 39, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 1.75rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      letter-spacing: -0.02em;
+    }
+
+    #description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 12px 30px rgba(35, 25, 20, 0.06);
+      display: grid;
+      gap: 1.35rem;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .hint {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cbbba7;
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px rgba(42, 111, 104, 0.18);
+    }
+
+    fieldset {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fbf8f3;
+    }
+
+    legend {
+      padding: 0 0.4rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.55rem;
+    }
+
+    .option-row label {
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    button[type="submit"] {
+      padding: 0.85rem 1.4rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--accent-dark);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(1px);
+    }
+
+    #status-message {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--focus);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1 id="title">Pulso &amp; Café — Ritmos de Estudo e Trabalho</h1>
+      <p id="description">
+        Compartilhe como você organiza suas pausas e bebidas favoritas durante o dia para ajudarmos a moldar nossa próxima edição sazonal.
+      </p>
+    </header>
+
+    <form id="survey-form" action="#" method="post">
+      <div class="field-group">
+        <label id="name-label" for="name">Nome completo</label>
+        <p class="hint">Exemplo: Marina Costa — informe como gostaria de ser chamada.</p>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Digite seu nome"
+          required
+        />
+      </div>
+
+      <div class="field-group">
+        <label id="email-label" for="email">Endereço de e-mail</label>
+        <p class="hint">Exemplo: marina@exemplo.com — usado apenas para enviar o resumo da pesquisa.</p>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="seu.email@exemplo.com"
+          required
+        />
+      </div>
+
+      <div class="field-group">
+        <label id="number-label" for="number">Xícaras por dia (entre 1 e 10)</label>
+        <p class="hint">Exemplo: 3 — insira um número inteiro de 1 a 10.</p>
+        <input
+          type="number"
+          id="number"
+          name="cups"
+          min="1"
+          max="10"
+          step="1"
+          placeholder="Ex.: 2"
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="dropdown">Período de maior concentração</label>
+        <select id="dropdown" name="focus-period">
+          <option value="manha">Manhã (6h às 12h)</option>
+          <option value="tarde">Tarde (12h às 18h)</option>
+          <option value="noite">Noite (após as 18h)</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend>Você costuma trabalhar ou estudar em cafeterias?</legend>
+        <div class="option-row">
+          <input type="radio" id="freq-sempre" name="cafe-frequency" value="sempre" />
+          <label for="freq-sempre">Sim, com frequência</label>
+        </div>
+        <div class="option-row">
+          <input type="radio" id="freq-as-vezes" name="cafe-frequency" value="as-vezes" />
+          <label for="freq-as-vezes">Às vezes</label>
+        </div>
+        <div class="option-row">
+          <input type="radio" id="freq-nunca" name="cafe-frequency" value="nunca" />
+          <label for="freq-nunca">Raramente ou nunca</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>O que mais importa no seu espaço de foco? (marque quantas quiser)</legend>
+        <div class="option-row">
+          <input type="checkbox" id="perk-tomadas" name="perks" value="tomadas" />
+          <label for="perk-tomadas">Tomadas acessíveis</label>
+        </div>
+        <div class="option-row">
+          <input type="checkbox" id="perk-wifi" name="perks" value="wifi-estavel" />
+          <label for="perk-wifi">Wi-Fi estável</label>
+        </div>
+        <div class="option-row">
+          <input type="checkbox" id="perk-silencio" name="perks" value="ambiente-calmo" />
+          <label for="perk-silencio">Som ambiente suave</label>
+        </div>
+        <div class="option-row">
+          <input type="checkbox" id="perk-luz" name="perks" value="iluminacao-natural" />
+          <label for="perk-luz">Boa iluminação natural</label>
+        </div>
+      </fieldset>
+
+      <div class="field-group">
+        <label for="comments">Comentários ou sugestões adicionais</label>
+        <textarea
+          id="comments"
+          name="comments"
+          placeholder="Conte alguma combinação de bebida, música ou rotina que funcione bem para você..."
+        ></textarea>
+      </div>
+
+      <button id="submit" type="submit">Enviar resposta</button>
+    </form>
+
+    <p id="status-message" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const form = document.getElementById("survey-form");
+    const statusMessage = document.getElementById("status-message");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const nameVal = document.getElementById("name").value.trim();
+      statusMessage.textContent = `Obrigado, ${nameVal}! Sua resposta foi registrada localmente para teste.`;
+    });
+  </script>
+</body>
+</html>
+
+  <body></body>
+</html>
