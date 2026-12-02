@@ -1,14 +1,74 @@
 import turtle
 
-# Cria a tela e a tartaruga
-tela = turtle.Screen()
-t = turtle.Turtle()
+caneta = turtle.Turtle()
 
-# Desenha um quadrado
-for _ in range(4):
-    t.forward(100)
-    t.right(90)
+caneta.color("blue")
 
-# Mantém a janela aberta até você clicar nela
-tela.exitonclick()
+caneta.fillcolor("red")
+caneta.begin_fill()
 
+caneta.forward(200)
+caneta.left(90)
+caneta.forward(200)
+caneta.left(90)
+caneta.forward(200)
+caneta.left(90)
+caneta.forward(200)
+
+caneta.end_fill()
+
+caneta.fillcolor("blue")
+caneta.begin_fill()
+
+caneta.forward(200)
+caneta.right(90)
+caneta.forward(200)
+caneta.right(90)
+caneta.forward(200)
+caneta.right(90)
+caneta.forward(200)
+caneta.right(90)
+caneta.end_fill()
+
+
+
+caneta.end_fill()
+
+caneta.fillcolor("yellow")
+caneta.begin_fill()
+
+caneta.home()
+caneta.left(90)
+caneta.forward(200)
+caneta.left(90)
+caneta.forward(200)
+caneta.left(90)
+caneta.forward(200)
+caneta.left(90)
+caneta.end_fill()
+
+caneta.home()
+
+
+caneta.fillcolor("green")
+caneta.begin_fill ()
+
+
+caneta.forward(200)
+caneta.right(90)
+caneta.forward(200)
+caneta.right(90)
+caneta.forward(200)
+caneta.right(90)
+caneta.forward(200)
+
+caneta.end_fill()
+
+caneta.home()
+
+turtle.done()
+
+
+
+
+c
